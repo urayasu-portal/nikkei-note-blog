@@ -1,5 +1,5 @@
 ---
-import { affiliates, type AffiliateCategory } from '../data/affiliates';
+import { activeAffiliates, type AffiliateCategory } from '../data/affiliates';
 
 interface Props {
   category: AffiliateCategory | AffiliateCategory[];
@@ -11,10 +11,7 @@ interface Props {
 }
 
 const { category, heading = '口座開設を検討するなら', lead, moreHref, moreLabel = '2社のくわしい比較と選び方を読む' } = Astro.props;
-const cats = Array.isArray(category) ? category : [category];
-const items = affiliates.filter(
-  (a) => a.status === 'approved' && cats.includes(a.category)
-);
+const items = activeAffiliates(category);
 ---
 
 {items.length > 0 && (
@@ -28,29 +25,13 @@ const items = affiliates.filter(
     <div class={items.length >= 2 ? 'aff-grid' : 'aff-grid aff-grid-1'}>
       {items.map((a) => (
         <div class="aff-card">
-          <div class="aff-card-top">
-            <span class="aff-logo">{a.initial}</span>
-            <div>
-              <span class="aff-tag">{a.tag}</span>
-              <div class="aff-name">{a.name}</div>
-            </div>
-          </div>
-          <div class="aff-headline">{a.headline}</div>
-          <ul class="aff-points">
-            {a.points.map((p) => <li>{p}</li>)}
-          </ul>
+          <div class="aff-name">{a.name}</div>
           {a.riskNotice && (
             <p class="aff-risk">
               {a.riskNotice.before}<a href={a.riskNotice.href} target="_blank" rel="nofollow noopener">{a.riskNotice.linkText}</a>{a.riskNotice.after}
             </p>
           )}
-          <a class="aff-btn" href={a.href} target="_blank" rel="sponsored nofollow noopener">
-            {a.cta}
-            <span aria-hidden="true">→</span>
-          </a>
-          {a.beacon && (
-            <img class="aff-beacon" src={a.beacon} width="1" height="1" alt="" />
-          )}
+          <div class="aff-creative"><Fragment set:html={a.html} /></div>
         </div>
       ))}
     </div>
@@ -63,6 +44,9 @@ const items = affiliates.filter(
       ※このセクションはアフィリエイト広告（PR）を含みます。手数料やサービスの最新情報は各社の公式サイトでご確認ください。
     </p>
   </section>
+)}
+{items.length === 0 && moreHref && (
+  <p class="guide-link"><a href={moreHref}>{moreLabel} →</a></p>
 )}
 
 <style>
@@ -124,96 +108,23 @@ const items = affiliates.filter(
     display: flex;
     flex-direction: column;
   }
-  .aff .aff-card-top {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    margin-bottom: 12px;
-  }
-  .aff .aff-logo {
-    width: 42px;
-    height: 42px;
-    border-radius: 8px;
-    background: #10233f;
-    color: #ffffff;
-    display: grid;
-    place-items: center;
-    font-size: 18px;
-    font-weight: 800;
-    flex-shrink: 0;
-  }
-  .aff .aff-tag {
-    display: inline-block;
-    font-size: 11px;
-    color: #185fa5;
-    background: #e6f1fb;
-    border-radius: 999px;
-    padding: 1px 9px;
-  }
   .aff .aff-name {
     font-size: 15px;
     font-weight: 800;
     color: #10233f;
     margin-top: 4px;
   }
-  .aff .aff-headline {
-    font-size: 14px;
-    font-weight: 700;
-    color: #17375f;
-    line-height: 1.6;
-    margin-bottom: 12px;
+  .aff .aff-creative {
+    margin-top: 12px;
+    overflow-x: auto;
+    overflow-wrap: anywhere;
   }
-  .aff .aff-points {
-    list-style: none;
-    padding: 0;
-    margin: 0 0 18px;
-    display: grid;
-    gap: 7px;
-  }
-  .aff .aff-points li {
-    position: relative;
-    padding-left: 22px;
-    font-size: 13px;
-    color: #374151;
-    line-height: 1.6;
-    margin: 0;
-  }
-  .aff .aff-points li::before {
-    content: "✓";
-    position: absolute;
-    left: 0;
-    top: 0;
-    color: #12805c;
-    font-weight: 900;
-  }
-  .aff .aff-btn {
-    margin-top: auto;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: #10233f;
-    color: #ffffff;
-    border-radius: 999px;
-    padding: 11px 16px;
-    font-size: 13px;
-    font-weight: 700;
-    text-decoration: none;
-    transition: background 0.15s;
-  }
-  .aff .aff-btn:hover {
-    background: #17375f;
-  }
-  /* 注意書きはボタン直前に置き、カード下端へ寄せる（隣のカードとボタン位置をそろえるため） */
   .aff .aff-risk {
     margin-top: auto;
     margin-bottom: 0;
     font-size: 11px;
     color: #6b7280;
     line-height: 1.7;
-  }
-  .aff .aff-risk + .aff-btn {
-    margin-top: 8px;
   }
   .aff .aff-risk a {
     color: #185fa5;
@@ -238,12 +149,15 @@ const items = affiliates.filter(
     line-height: 1.7;
     margin: 14px 0 0;
   }
-  .aff .aff-beacon {
-    position: absolute;
-    left: -9999px;
-    width: 1px;
-    height: 1px;
-    border: 0;
+  .guide-link {
+    margin: 20px 0;
+    font-size: 14px;
+    line-height: 1.7;
+  }
+  .guide-link a {
+    color: #17375f;
+    text-decoration: underline;
+    text-underline-offset: 3px;
   }
   @media (max-width: 860px) {
     .aff {

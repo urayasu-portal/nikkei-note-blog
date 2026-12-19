@@ -2,6 +2,7 @@
 import { type CollectionEntry, getCollection } from 'astro:content';
 import BlogPost from '../../layouts/BlogPost.astro';
 import GlossaryPost from '../../layouts/GlossaryPost.astro';
+import { hasBodyAffiliate } from '../../data/affiliates';
 import { render } from 'astro:content';
 
 export async function getStaticPaths() {
@@ -19,7 +20,7 @@ const { Content } = await render(post);
 const plainText = (post.body ?? '').replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim();
 const readTimeMin = Math.max(1, Math.ceil(plainText.length / 500));
 // 本文（MDX）にアフィリエイトCTAを埋め込んでいる記事か（記事冒頭のPR表記の出し分けに使う）
-const hasAffiliateInBody = (post.body ?? '').includes('<AffiliateCTA');
+const hasAffiliateInBody = hasBodyAffiliate(post.body ?? '');
 ---
 
 {post.data.category === 'glossary' ? (

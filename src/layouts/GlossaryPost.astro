@@ -5,7 +5,7 @@ import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
 import AffiliateCTA from '../components/AffiliateCTA.astro';
 import SiteFooter from '../components/SiteFooter.astro';
-import type { AffiliateCategory } from '../data/affiliates';
+import { activeAffiliates, type AffiliateCategory } from '../data/affiliates';
 import '../styles/glossary.css';
 
 type Props = CollectionEntry<'blog'>['data'] & { readTimeMin?: number; body?: string };
@@ -196,7 +196,7 @@ const affiliateCTA = affiliateBySlug[currentSlug];
               )}
             </div>
             <h1 class="g-article-title">{title}</h1>
-            {affiliateCTA && (
+            {affiliateCTA && activeAffiliates(affiliateCTA.category).length > 0 && (
               <p class="g-pr-disclosure"><span class="g-pr-chip">PR</span>本記事はアフィリエイト広告を含みます。</p>
             )}
             {tags && tags.length > 0 && (
