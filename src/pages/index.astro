@@ -408,6 +408,20 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
     .btn-g:hover { background: var(--blue); }
 
     /* ノートの索引 */
+    .year-end {
+      margin-top: 28px;
+      padding: 18px 20px;
+      border-left: 4px solid var(--navy);
+      background: #f2f5f8;
+    }
+    .year-end h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
+    .year-end a {
+      display: flex; justify-content: space-between; align-items: center;
+      min-height: 44px; padding: 6px 0; gap: 12px;
+      color: var(--navy); text-decoration: underline; text-underline-offset: 3px;
+    }
+    .year-end a + a { border-top: 1px solid #ccd5df; }
+    .year-end a::after { content: '→'; }
     .index-sec { margin-top: 44px; }
     .index-head {
       display: flex;
@@ -681,6 +695,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       /* 表示順: ヒーロー → 朝のチェックポイント → 索引 → 用語バナー → 残りサイドバー → 立ち位置。
          aside直下は別コンポーネント(CalendarWidget)も含むため :global(*) で全子要素に効かせる。 */
       .shell .lead-sec           { order: 1; }
+      .shell .year-end           { order: 1; }
       .shell aside .cp-card      { order: 2; }
       .shell .index-sec          { order: 3; }
       .shell .glossary-banner    { order: 4; }
@@ -808,6 +823,12 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
           </div>
         </section>
       )}
+
+      <section class="year-end" aria-labelledby="year-end-title">
+        <h2 id="year-end-title">2026年末の国内株｜受渡日を確認する</h2>
+        <a href="/blog/20261122-memo-tax-loss-selling/">特定口座の損出しはいつまで？ 取引所と夜間PTSの違い</a>
+        <a href="/blog/20261123-memo-nisa-growth-year-end/">NISAの成長投資枠が余ったら？ 買う場合と見送る場合を比較</a>
+      </section>
 
       <section class="index-sec" id="latest" aria-label="最近のノート">
         <div class="index-head">
