@@ -83,4 +83,29 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
   function gtag(){dataLayer.push(arguments);}
   gtag('js', new Date());
   gtag('config', 'G-C71ZM54X4T');
+
+  // 年末特集と2記事の本文内の相互リンクだけを対象にする。
+  const yearEndPaths = new Set([
+    '/blog/20261122-memo-tax-loss-selling/',
+    '/blog/20261123-memo-nisa-growth-year-end/',
+  ]);
+  const source = location.pathname;
+  if (source === '/' || yearEndPaths.has(source)) {
+    document.addEventListener('click', (event) => {
+      if (event.defaultPrevented || !(event.target instanceof Element)) return;
+      const link = event.target.closest('a[href]');
+      if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return;
+      if (!yearEndPaths.has(link.pathname) || link.pathname === source) return;
+      const home = source === '/';
+      if (!link.closest(home ? '.year-end' : '.article-body')) return;
+      gtag('event', 'internal_link_click', {
+        source_path: source,
+        placement: home ? 'home_year_end'
+          : link.matches('.related-card') ? 'related_card'
+          : link.matches('.post-nav-item') ? 'post_navigation'
+          : 'article_body',
+        destination_path: link.pathname,
+      });
+    });
+  }
 </script>
