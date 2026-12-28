@@ -65,7 +65,7 @@ relatedGlossary:
 
 <p class="rl-header">関連用語</p>
 <a class="rl-item" href="/blog/20260607-glossary-ookibike-yoritsuki/">大引け・寄り付き｜成行・指値の集積が始値・終値を決める仕組み</a>
-<a class="rl-item" href="/blog/20260607-glossary-zarauba/">ザラ場｜指値・成行注文がリアルタイムで約定する取引時間帯</a>
+<a class="rl-item" href="/blog/20260607-glossary-zaraba/">ザラ場｜指値・成行注文がリアルタイムで約定する取引時間帯</a>
 <a class="rl-item" href="/blog/20260607-glossary-baibai-daikin/">売買代金｜成行売買が活発な銘柄ほど売買代金が膨らむ関係</a>
 <a class="rl-item" href="/blog/20260607-glossary-volatility/">ボラティリティ｜値動きが激しいほど成行注文のリスクが高まる</a>
 <a class="rl-item" href="/blog/20260607-glossary-karauri/">空売り｜逆指値を組み合わせた空売りの損切り設定の考え方</a>

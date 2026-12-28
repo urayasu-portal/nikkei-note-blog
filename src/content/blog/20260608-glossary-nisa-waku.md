@@ -70,8 +70,8 @@ relatedGlossary:
 <a class="rl-item" href="/blog/20260607-glossary-pbr/">PBR（株価純資産倍率）｜NISA成長投資枠で買われやすい割安株の指標</a>
 <a class="rl-item" href="/blog/20260607-glossary-jukyu/">需給｜NISA経由の長期資金が相場の需給構造を変える仕組み</a>
 <a class="rl-item" href="/blog/20260607-glossary-sector-rotation/">セクターローテーション｜NISAマネーが集まるセクターの変化を読む</a>
-<a class="rl-item" href="/blog/20260607-glossary-sp500/">S&P500｜つみたて投資枠で最も人気の米国株指数ファンドの基礎</a>
-<a class="rl-item" href="/blog/20260607-glossary-nasdaq/">ナスダック｜成長投資枠でも購入できる米国ハイテク株指数</a>
+<a class="rl-item" href="/blog/20260613-glossary-dollar-cost-averaging/">ドルコスト平均法｜定額で積み立てる仕組み</a>
+<a class="rl-item" href="/blog/20260713-guide-nisa-hikaku/">NISA口座の比較｜積み立てと個別株で選ぶポイント</a>
 
 <div class="summary-box">
 <p class="summary-title">まとめ</p>

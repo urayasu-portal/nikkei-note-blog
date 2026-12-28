@@ -22,7 +22,7 @@ relatedGlossary:
 
 <h2>なぜ相場ノートにEPSが頻出するのか</h2>
 
-<p>毎日の相場ノートでEPSが登場するのは主に2つの文脈です。ひとつは<a href="/blog/20260607-glossary-kessan/">決算</a>発表時の「実績EPSとコンセンサス（市場予想平均）との比較」——この差が決算サプライズを決め、株価の大きな動きにつながります。もうひとつは日々の相場分析での「将来のEPS成長率の見通し」——EPS成長が続く企業は高いPERでも正当化されやすく、逆にEPS成長が鈍化すると高PERの株が売られやすくなります。</p>
+<p>毎日の相場ノートでEPSが登場するのは主に2つの文脈です。ひとつは<a href="/blog/20260612-glossary-kessan-happo/">決算</a>発表時の「実績EPSとコンセンサス（市場予想平均）との比較」——この差が決算サプライズを決め、株価の大きな動きにつながります。もうひとつは日々の相場分析での「将来のEPS成長率の見通し」——EPS成長が続く企業は高いPERでも正当化されやすく、逆にEPS成長が鈍化すると高PERの株が売られやすくなります。</p>
 
 <p>また米国の主要企業（エヌビディア・アップルなど）の決算でも「EPS予想を〇〇%上回った」という記述が毎四半期相場ノートに登場します。日本の半導体株への波及を読む際に、米国企業のEPSの強弱を把握することが重要です。</p>
 
@@ -60,7 +60,7 @@ relatedGlossary:
 
 <div class="related-links">
   <p class="rl-header">あわせて読みたい</p>
-  <a class="rl-item" href="/blog/20260607-glossary-kessan/">決算とは（株式投資における） →</a>
+  <a class="rl-item" href="/blog/20260612-glossary-kessan-happo/">決算発表とは →</a>
   <a class="rl-item" href="/blog/20260607-glossary-jojo-kaijo/">上方修正・下方修正とは →</a>
   <a class="rl-item" href="/blog/20260607-glossary-jukyu/">需給とは →</a>
   <a class="rl-item" href="/blog/category/glossary/">PER（株価収益率）とは →</a>

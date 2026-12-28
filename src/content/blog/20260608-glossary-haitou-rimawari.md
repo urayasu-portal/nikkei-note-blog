@@ -71,7 +71,7 @@ relatedGlossary:
 <a class="rl-item" href="/blog/20260607-glossary-roe/">ROE（自己資本利益率）｜配当の持続性を裏付ける収益性の指標</a>
 <a class="rl-item" href="/blog/20260607-glossary-jishakabu/">自社株買い｜配当と並ぶ株主還元の2本柱</a>
 <a class="rl-item" href="/blog/20260607-glossary-jukyu/">需給｜権利確定前後の需給変化と配当利回りの関係</a>
-<a class="rl-item" href="/blog/20260607-glossary-kessan/">決算（株式投資における）｜増配・減配発表が配当利回りを動かすメカニズム</a>
+<a class="rl-item" href="/blog/20260612-glossary-kessan-happo/">決算（株式投資における）｜増配・減配発表が配当利回りを動かすメカニズム</a>
 
 <div class="summary-box">
 <p class="summary-title">まとめ</p>

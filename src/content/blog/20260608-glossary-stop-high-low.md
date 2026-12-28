@@ -52,7 +52,7 @@ relatedGlossary:
 
 <p>一方、2025年11月にはOrchestra Holdings（6533）が業績上方修正と株主優待新設という「ダブルサプライズ」を発表して2連続ストップ高となり、4倍拡大ルールが発動。3日目の上限は2,284円まで引き上げられました。</p>
 
-<p>ストップ安の文脈では、<a href="/blog/20260607-glossary-karauri/">空売り</a>が集中している銘柄での信用不安ニュースや、<a href="/blog/20260607-glossary-kessan/">決算</a>の大幅下方修正後に「寄らずのストップ安」が数日続くケースが典型です。このとき<a href="/blog/20260608-glossary-gyaku-sashine/">逆指値</a>のロスカットが発動できない（約定しない）という問題も起こります。<a href="/blog/20260607-glossary-volatility/">ボラティリティ</a>が高い局面では、ストップ安まで動いた後の翌日反発（自律反発）もよく相場ノートに登場します。</p>
+<p>ストップ安の文脈では、<a href="/blog/20260607-glossary-karauri/">空売り</a>が集中している銘柄での信用不安ニュースや、<a href="/blog/20260612-glossary-kessan-happo/">決算</a>の大幅下方修正後に「寄らずのストップ安」が数日続くケースが典型です。このとき<a href="/blog/20260608-glossary-gyaku-sashine/">逆指値</a>のロスカットが発動できない（約定しない）という問題も起こります。<a href="/blog/20260607-glossary-volatility/">ボラティリティ</a>が高い局面では、ストップ安まで動いた後の翌日反発（自律反発）もよく相場ノートに登場します。</p>
 
 <div class="caution-box">
 <p><strong>よくある誤解・注意点</strong></p>
@@ -69,7 +69,7 @@ relatedGlossary:
 <p class="rl-header">関連用語</p>
 <a class="rl-item" href="/blog/20260608-glossary-sashine-nariyuki/">指値・成行注文｜ストップ高・安の比例配分で優先される注文種別の基本</a>
 <a class="rl-item" href="/blog/20260608-glossary-gyaku-sashine/">逆指値｜ストップ安局面で逆指値が機能しないリスクと対処法</a>
-<a class="rl-item" href="/blog/20260607-glossary-kessan/">決算（株式投資における）｜ストップ高・安の最大の引き金となる決算サプライズ</a>
+<a class="rl-item" href="/blog/20260612-glossary-kessan-happo/">決算（株式投資における）｜ストップ高・安の最大の引き金となる決算サプライズ</a>
 <a class="rl-item" href="/blog/20260607-glossary-jojo-kaijo/">上方修正・下方修正｜ストップ高・安を引き起こす業績修正の仕組み</a>
 <a class="rl-item" href="/blog/20260607-glossary-volatility/">ボラティリティ｜ストップ高・安が相場全体の値動きの激しさに与える影響</a>
 <a class="rl-item" href="/blog/20260607-glossary-karauri/">空売り｜ストップ安銘柄に空売りが集まる需給メカニズム</a>

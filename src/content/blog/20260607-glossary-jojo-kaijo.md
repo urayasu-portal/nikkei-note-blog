@@ -64,7 +64,7 @@ relatedGlossary:
 
 <div class="related-links">
   <p class="rl-header">あわせて読みたい</p>
-  <a class="rl-item" href="/blog/20260607-glossary-kessan/">決算とは（株式投資における） →</a>
+  <a class="rl-item" href="/blog/20260612-glossary-kessan-happo/">決算発表とは →</a>
   <a class="rl-item" href="/blog/20260607-glossary-jukyu/">需給とは →</a>
   <a class="rl-item" href="/blog/20260607-glossary-karauri/">空売りとは →</a>
   <a class="rl-item" href="/blog/20260607-glossary-short-cover/">ショートカバーとは →</a>
