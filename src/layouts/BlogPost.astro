@@ -3,6 +3,7 @@ import type { CollectionEntry } from 'astro:content';
 import { getCollection } from 'astro:content';
 import BaseHead from '../components/BaseHead.astro';
 import SiteHeader from '../components/SiteHeader.astro';
+import { activeAffiliates } from '../data/affiliates';
 import AffiliateCTA from '../components/AffiliateCTA.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 
@@ -32,7 +33,7 @@ const {
 // 記事下アフィリエイトCTAを出すカテゴリ（CTA本体とPR表記で同じ条件を使う）
 const showsFooterAffiliate = category === 'nikkei' || category === 'deep';
 // 広告を含む記事は、ファーストビュー（記事ヘッダー）にもPR表記を出す（A8.netの広告表示ルール）
-const showsPrDisclosure = showsFooterAffiliate || hasAffiliateInBody;
+const showsPrDisclosure = (showsFooterAffiliate && activeAffiliates('securities').length > 0) || hasAffiliateInBody;
 
 const categoryLabel =
   category === 'nikkei' ? '日経ノート' :
@@ -858,7 +859,7 @@ const nextPost = currentIdx > 0 ? sameCatPosts[currentIdx - 1] : undefined;
               <AffiliateCTA
                 category="securities"
                 heading="ネット証券で口座を開くなら"
-                lead="毎日の相場チェックや実際の売買には、使いやすいネット証券口座があると便利です。日本株の取引に対応したネット証券2社を紹介します。"
+                lead="毎日の相場チェックや実際の売買には、使いやすいネット証券口座があると便利です。日本株の取引に対応したネット証券を紹介します。"
                 moreHref="/blog/20260712-guide-shoken-erabikata/"
               />
             )}
