@@ -103,7 +103,7 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
       }
       gtag('event', 'internal_link_click', {
         source_path: source,
-        placement: home ? 'home_account_guide'
+        placement: home ? 'home_purpose'
           : link.matches('.related-card') ? 'related_card'
           : link.matches('.post-nav-item') ? 'post_navigation'
           : 'article_body',

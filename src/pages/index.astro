@@ -415,13 +415,33 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       background: #f2f5f8;
     }
     .account-guide h2 { margin: 0 0 8px; font-size: 1.05rem; color: var(--navy); }
-    .account-guide a {
-      display: flex; justify-content: space-between; align-items: center;
-      min-height: 44px; padding: 6px 0; gap: 12px;
-      color: var(--navy); text-decoration: underline; text-underline-offset: 3px;
+    .purpose-links {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
     }
-    .account-guide a + a { border-top: 1px solid #ccd5df; }
-    .account-guide a::after { content: '→'; }
+    .purpose-links a {
+      background: white;
+      border: 1px solid #ccd5df;
+      border-radius: 8px;
+      padding: 14px;
+      color: var(--navy);
+      text-decoration: none;
+      font-size: .9rem;
+      line-height: 1.6;
+    }
+    .purpose-links strong {
+      display: block;
+      font-size: 1rem;
+      text-decoration: underline;
+      text-underline-offset: 4px;
+      margin-bottom: 5px;
+    }
+    .purpose-links a:hover, .purpose-links a:focus-visible { border-color: var(--navy); }
+    @media (max-width: 480px) {
+      .purpose-links { grid-template-columns: 1fr; }
+      .purpose-links a { padding: 10px 14px; }
+    }
     .index-sec { margin-top: 44px; }
     .index-head {
       display: flex;
@@ -824,10 +844,14 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
         </section>
       )}
 
-      <section class="account-guide" aria-labelledby="account-guide-title">
-        <h2 id="account-guide-title">NISAの金融機関と証券口座を選ぶ</h2>
-        <a href="/blog/20261114-memo-nisa-kinyukikan-henkou/">NISAの金融機関を変更する手順と注意点</a>
-        <a href="/blog/20260712-guide-shoken-erabikata/">証券口座を選ぶ前に、手数料や使い勝手を比較する</a>
+      <section class="account-guide" id="purpose" aria-labelledby="purpose-title">
+        <h2 id="purpose-title">目的から選ぶ</h2>
+        <div class="purpose-links">
+          <a href="/blog/20260712-guide-shoken-erabikata/"><strong>口座</strong>初めての証券口座を比較する</a>
+          <a href="/blog/20260713-guide-nisa-hikaku/"><strong>NISA</strong>積立や日本株の購入に使う口座を選ぶ</a>
+          <a href="/blog/20260523-memo/"><strong>アプリ</strong>毎日の株価チェックに使う機能を比べる</a>
+          <a href="/blog/20261121-memo-single-share-selling-cost/"><strong>1株</strong>少額で買った株を売るときの費用を調べる</a>
+        </div>
       </section>
 
       <section class="index-sec" id="latest" aria-label="最近のノート">
