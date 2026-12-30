@@ -84,31 +84,30 @@ const fullTitle = title === siteName ? title : `${title} | ${siteName}`;
   gtag('js', new Date());
   gtag('config', 'G-C71ZM54X4T');
 
-  // トップの特集と年末2記事の相互リンクを区別する。
+  // 目的別の導線と年末2記事の相互リンクを区別する。
   const yearEndPaths = new Set([
     '/blog/20261122-memo-tax-loss-selling/',
     '/blog/20261123-memo-nisa-growth-year-end/',
   ]);
   const source = location.pathname;
-  if (source === '/' || yearEndPaths.has(source)) {
-    document.addEventListener('click', (event) => {
-      if (event.defaultPrevented || !(event.target instanceof Element)) return;
-      const link = event.target.closest('a[href]');
-      if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return;
-      const home = source === '/';
-      if (home) {
-        if (!link.closest('.account-guide')) return;
-      } else if (!yearEndPaths.has(link.pathname) || link.pathname === source || !link.closest('.article-body')) {
-        return;
-      }
-      gtag('event', 'internal_link_click', {
-        source_path: source,
-        placement: home ? 'home_purpose'
-          : link.matches('.related-card') ? 'related_card'
-          : link.matches('.post-nav-item') ? 'post_navigation'
-          : 'article_body',
-        destination_path: link.pathname,
-      });
+  document.addEventListener('click', (event) => {
+    if (event.defaultPrevented || !(event.target instanceof Element)) return;
+    const link = event.target.closest('a[href]');
+    if (!(link instanceof HTMLAnchorElement) || link.origin !== location.origin) return;
+    const destination = link.pathname;
+    let placement = link.dataset.purpose;
+    if (placement === 'header_purpose') {
+      if (destination !== '/' || link.hash !== '#purpose') return;
+    } else if (destination === source) return;
+    else if (source === '/' && link.closest('.purpose-links')) placement = 'home_purpose';
+    else if (yearEndPaths.has(source) && yearEndPaths.has(destination) && link.closest('.article-body')) {
+      placement = link.matches('.related-card') ? 'related_card'
+        : link.matches('.post-nav-item') ? 'post_navigation' : 'article_body';
+    } else if (placement !== 'footer_purpose') return;
+    gtag('event', 'internal_link_click', {
+      source_path: source,
+      placement,
+      destination_path: placement === 'header_purpose' ? '/#purpose' : destination,
     });
-  }
+  });
 </script>

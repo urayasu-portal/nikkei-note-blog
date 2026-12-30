@@ -17,9 +17,10 @@ const { currentCategory } = Astro.props;
       <a href="/blog/category/nikkei" class={currentCategory === 'nikkei' ? 'active' : ''}>日経ノート</a>
       <a href="/blog/category/memo" class={currentCategory === 'memo' ? 'active' : ''}>投資メモ</a>
       <a href="/blog/category/glossary/" class={currentCategory === 'glossary' ? 'active' : ''}>用語解説</a>
+      <a data-purpose="header_purpose" href="/#purpose">目的から選ぶ</a>
       <a href="/about">このサイトについて</a>
     </nav>
-    <button class="hamburger" aria-label="メニューを開く" aria-expanded="false">
+    <button class="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav">
       <span></span>
       <span></span>
       <span></span>
@@ -31,6 +32,7 @@ const { currentCategory } = Astro.props;
     <a href="/blog/category/nikkei">日経ノート</a>
     <a href="/blog/category/memo">投資メモ</a>
     <a href="/blog/category/glossary/">用語解説</a>
+    <a data-purpose="header_purpose" href="/#purpose">目的から選ぶ</a>
     <a href="/about">このサイトについて</a>
   </div>
 </header>
@@ -167,11 +169,11 @@ const { currentCategory } = Astro.props;
     color: var(--navy);
   }
 
-  .mobile-nav.open {
+  .mobile-nav.open { max-height: calc(100dvh - 76px); overflow-y: auto;
     display: flex;
   }
 
-  @media (max-width: 860px) {
+  @media (max-width: 980px) {
     nav {
       display: none;
     }
@@ -193,5 +195,12 @@ const { currentCategory } = Astro.props;
     btn.setAttribute('aria-expanded', String(!isOpen));
     btn.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
     mobileNav?.classList.toggle('open', !isOpen);
+  });
+  mobileNav?.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => {
+      btn?.setAttribute('aria-expanded', 'false');
+      btn?.setAttribute('aria-label', 'メニューを開く');
+      mobileNav?.classList.remove('open');
+    });
   });
 </script>

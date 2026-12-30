@@ -275,7 +275,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       color: #374151;
       border-bottom: 1px solid #f3f6fa;
     }
-    .mobile-nav.open { display: flex; }
+    .mobile-nav.open { max-height: calc(100dvh - 76px); overflow-y: auto; display: flex; }
 
     /* ===== ティッカー帯 ===== */
     .ticker {
@@ -409,6 +409,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
 
     /* ノートの索引 */
     .account-guide {
+      scroll-margin-top: 92px;
       margin-top: 28px;
       padding: 18px 20px;
       border-left: 4px solid var(--navy);
@@ -712,7 +713,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       .shell > main > *,
       .shell > aside > :global(*) { margin: 0; }
 
-      /* 表示順: ヒーロー → 朝のチェックポイント → 索引 → 用語バナー → 残りサイドバー → 立ち位置。
+      /* 表示順: ヒーロー → 目的別入口 → 朝のチェックポイント → 索引 → 用語バナー → 残りサイドバー → 立ち位置。
          aside直下は別コンポーネント(CalendarWidget)も含むため :global(*) で全子要素に効かせる。 */
       .shell .lead-sec           { order: 1; }
       .shell .account-guide           { order: 1; }
@@ -725,7 +726,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       /* 相場サマリーはティッカー帯と数値が重複するためモバイルでは隠す */
       .shell aside .summary   { display: none; }
     }
-    @media (max-width: 860px) {
+    @media (max-width: 980px) {
       nav { display: none; }
       .hamburger { display: flex; }
       .shell { padding: 24px 16px 44px; }
@@ -752,9 +753,10 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
         <a href="/blog/category/nikkei">日経ノート</a>
         <a href="/blog/category/memo">投資メモ</a>
         <a href="/blog/category/glossary/">用語解説</a>
+        <a data-purpose="header_purpose" href="/#purpose">目的から選ぶ</a>
         <a href="/about">このサイトについて</a>
       </nav>
-      <button class="hamburger" aria-label="メニューを開く" aria-expanded="false">
+      <button class="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="mobile-nav">
         <span></span><span></span><span></span>
       </button>
     </div>
@@ -764,6 +766,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       <a href="/blog/category/nikkei">日経ノート</a>
       <a href="/blog/category/memo">投資メモ</a>
       <a href="/blog/category/glossary/">用語解説</a>
+      <a data-purpose="header_purpose" href="/#purpose">目的から選ぶ</a>
       <a href="/about">このサイトについて</a>
     </div>
   </header>
@@ -844,7 +847,7 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
         </section>
       )}
 
-      <section class="account-guide" id="purpose" aria-labelledby="purpose-title">
+      <section class="account-guide" id="purpose" tabindex="-1" aria-labelledby="purpose-title">
         <h2 id="purpose-title">目的から選ぶ</h2>
         <div class="purpose-links">
           <a href="/blog/20260712-guide-shoken-erabikata/"><strong>口座</strong>初めての証券口座を比較する</a>
@@ -986,6 +989,13 @@ const leadCompanionDeep = latestPost?.data.category === 'nikkei' && leadDatePref
       btn.setAttribute('aria-expanded', String(!isOpen));
       btn.setAttribute('aria-label', isOpen ? 'メニューを開く' : 'メニューを閉じる');
       mobileNav?.classList.toggle('open', !isOpen);
+    });
+    mobileNav?.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        btn?.setAttribute('aria-expanded', 'false');
+        btn?.setAttribute('aria-label', 'メニューを開く');
+        mobileNav?.classList.remove('open');
+      });
     });
   </script>
 </body>
